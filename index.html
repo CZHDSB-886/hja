@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木子学习资料库</title>
+<style>
+/* ========== Reset & Base ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: inherit; }
+body {
+  background-color: #F6F6F6;
+  font-family: "Microsoft YaHei", "Hiragino Sans GB", "PingFang SC", sans-serif;
+  color: #080808;
+  min-height: 100vh;
+}
+a { position: relative; color: #080808; font-size: 14px; text-decoration: none; }
+a:hover { cursor: pointer; color: #23527c; }
+ul, li { list-style: none; }
+input { border: none; outline: none; }
+
+/* ========== Container ========== */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 12px;
+  min-height: 98vh;
+}
+
+/* ========== Slider / Banner ========== */
+.slider-wrap { padding-top: 8px; }
+.slider-wrap img {
+  width: 100%;
+  display: block;
+  border-radius: 1rem;
+}
+
+/* ========== Search Box ========== */
+.search-box {
+  background: #fff;
+  border-radius: 0.6rem;
+  box-shadow: 0 1px 3px 0 rgba(54,74,99,.05);
+  padding: 0.6rem;
+  margin-top: 10px;
+  position: relative;
+}
+.search-inner { position: relative; }
+.searchinput {
+  width: 100%;
+  padding: 10px 60px 10px 12px;
+  border-radius: 0.5rem;
+  background: #f5f5f5;
+  font-size: 14px;
+  color: #333;
+}
+.search-button {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  bottom: 2px;
+  width: 42px;
+  border: none;
+  cursor: pointer;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #0e90d2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E") center no-repeat;
+  background-size: 20px 20px;
+  transition: opacity 0.2s;
+}
+.search-button:hover { opacity: 0.85; }
+
+/* ========== Search Radio Checkboxes ========== */
+.searchcheck {
+  color: #fa541c;
+  font-size: 12px;
+  margin-left: 4px;
+  padding-top: 10px;
+  white-space: nowrap;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.searchcheck label {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.searchcheck input[type="radio"] { accent-color: #0e90d2; }
+
+/* ========== Category List Panel ========== */
+.panel {
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.list { }
+.list li {
+  border-bottom: 1px dotted #dedede;
+  transition: background 0.15s;
+}
+.list li:last-child { border-bottom: none; }
+.list li:hover { background: #fafbfc; }
+.list .nav {
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+
+/* ========== Folder Icon ========== */
+.base-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.base-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ========== Link ========== */
+.list .nav a {
+  flex: 1;
+  font-size: 14px;
+  color: #080808;
+  display: block;
+}
+.list .nav a:hover { color: #0e90d2; }
+
+/* ========== Pagination / Copyright ========== */
+.copyright-wrap {
+  text-align: center;
+  padding: 16px 0;
+}
+.copyright {
+  font-size: 10px;
+  color: #999;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.copyright .warn {
+  color: #fa541c;
+  font-size: 16px;
+  cursor: pointer;
+}
+.copyright .warn:hover { color: #d4380d; }
+
+/* ========== Customer Service Floating ========== */
+.kefu {
+  position: fixed;
+  bottom: 12px;
+  right: 5px;
+  z-index: 9999;
+}
+.kefu img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  transition: transform 0.2s;
+}
+.kefu img:hover { transform: scale(1.1); }
+
+/* ========== Loading Overlay ========== */
+.loadingBox {
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999;
+  display: none;
+}
+.loadingBox[data-show="1"] { display: block; }
+.loadingBox .loadingMain {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  cursor: not-allowed;
+}
+.loadingCenter { text-align: center; }
+.loadingIcon {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loadingIcon span {
+  height: 32px;
+  width: 32px;
+  display: inline-block;
+  border: 3px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: rotateBox 1s linear infinite;
+}
+.loadingBox p {
+  color: #fff;
+  font-size: 14px;
+  margin-top: 12px;
+}
+@keyframes rotateBox {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ========== Modal ========== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,.45);
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 420px;
+  width: 90%;
+  padding: 0;
+  box-shadow: 0 8px 32px rgba(0,0,0,.15);
+  animation: modalIn .25s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(-20px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-bd {
+  padding: 20px 20px 0;
+  color: #ee6e83;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.modal-footer {
+  padding: 16px 20px 20px;
+  text-align: right;
+}
+.modal-btn {
+  background: #0e90d2;
+  color: #fff;
+  border: none;
+  padding: 8px 28px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.modal-btn:hover { opacity: .85; }
+
+/* ========== Back to Top ========== */
+.toUp {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0e90d2;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 40px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  z-index: 999;
+  transition: opacity .2s;
+}
+.toUp:hover { opacity: .85; }
+
+/* ========== Responsive ========== */
+@media (max-width: 640px) {
+  .container { padding: 0 8px; }
+  .searchcheck { font-size: 11px; gap: 2px 4px; }
+  .list .nav a { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ==================== Banner ==================== -->
+  <div class="slider-wrap">
+    <img src="https://img.tpym.cn/storage/topic/20251011/9048052f113a2779502b36ae037683fc.png" alt="木子学习资料库" onerror="this.style.display='none'">
+  </div>
+
+  <!-- ==================== Search ==================== -->
+  <form class="search-box" action="?" method="get" onsubmit="handleSearch(event)">
+    <div class="search-inner">
+      <input type="hidden" name="app" value="muizi">
+      <input type="hidden" name="dir_id" value="10926">
+      <input type="hidden" name="path" value="">
+      <input type="text" name="keyword" class="searchinput" placeholder="输入关键词搜索资源..." value="">
+      <button type="submit" class="search-button" title="搜索"></button>
+    </div>
+    <div class="searchcheck">
+      <label><input type="radio" name="search_type" value="0"> 当前目录</label>
+      <label><input type="radio" name="search_type" value="1" checked> 全盘</label>
+      <label><input type="radio" name="show_type" value="0" checked> 查全部</label>
+      <label><input type="radio" name="show_type" value="1"> 文件夹</label>
+      <label><input type="radio" name="show_type" value="2"> 文件</label>
+    </div>
+  </form>
+
+  <!-- ==================== Directory List ==================== -->
+  <div class="panel">
+    <ul class="list">
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#ff6b6b" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=rqS31N6hnsjwlNXTWDzjpo" target="_blank">🆕 学习区（每日更新）（招代理）</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=wAtmtGFA4FXQ9nxCI7mLGg" target="_blank">公考类</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=vwDyDdgQ27FgoYByWxDkdg" target="_blank">考研类</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=2wtt7jBfZ6Ry8SssCpJEhZ" target="_blank">医考类</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=1tYUQX5eBrlWmwgtfseCFf" target="_blank">法考类</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=ALXmOP9NsN8InubCeGkg1q" target="_blank">教师类</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=1AFAg5hDTTOYp0Pz2lyQ8c" target="_blank">小初高资源</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=7bmAHVLNxFTiNDB0e88c5a" target="_blank">财经类</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=HC6x7w0Kgu1cQMYb1oS014" target="_blank">高端财经</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=SXKUME0vSknMvIBzcMU6w0" target="_blank">金融类（证券、基金、期货、银行）</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=oagJWWiMLkDZq2WmBaRqBx" target="_blank">建筑类</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=2tuYtGbZ5SgJvvHAS4eBaH" target="_blank">语言类</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=xS7dZsVDsj9hdaCkFZMOvE" target="_blank">学历类（自考、成高、专升本）</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=RfbEBxfrGfqkpuxfJDwI8z" target="_blank">社会工作者</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=HtNqtKdYCYShXfy5yWV9sO" target="_blank">计算机软考</a>
+      </li>
+      <li class="nav">
+        <div class="base-icon">
+          <svg viewBox="0 0 24 24" fill="#f5a623" width="24" height="24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </div>
+        <a href="https://docs.qq.com/aio/DZmRzanhCU0JRcVZ0?p=L15zuhgOEEE3NMTB1ics3h" target="_blank">选调遴选</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ==================== Footer ==================== -->
+  <div class="copyright-wrap">
+    <p class="copyright" onclick="showTips()">
+      © 2026
+      <span class="warn" title="投诉">&#x26A0;</span>
+    </p>
+  </div>
+
+</div>
+
+<!-- ==================== Customer Service ==================== -->
+<div class="kefu">
+  <a href="/">
+    <img src="https://img.tpym.cn/static/images/kefu.png?v=1.2" alt="客服" onerror="this.parentElement.style.display='none'">
+  </a>
+</div>
+
+<!-- ==================== Tips Modal ==================== -->
+<div class="modal-overlay" id="tipsModal">
+  <div class="modal-box">
+    <div class="modal-bd">
+      本文档所有资源均来自网络收集，不涉及任何利益，仅供私下交流学习使用。<br>
+      请于下载后24小时内删除！不得用于商业用途，否则一切后果自负！<br>
+      资源若有冒犯或侵权，请联系删除。<br>
+      <br>请加木子微信进入学习资源群！
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn" onclick="hideTips()">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Search Modal ==================== -->
+<div class="modal-overlay" id="searchModal">
+  <div class="modal-box">
+    <div class="modal-bd" id="searchResult" style="color:#333;"></div>
+    <div class="modal-footer">
+      <button class="modal-btn" onclick="hideSearchModal()">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Show tips modal on © click
+function showTips() {
+  document.getElementById('tipsModal').classList.add('show');
+}
+function hideTips() {
+  document.getElementById('tipsModal').classList.remove('show');
+}
+function hideSearchModal() {
+  document.getElementById('searchModal').classList.remove('show');
+}
+
+// Close modal on overlay click
+document.getElementById('tipsModal').addEventListener('click', function(e) {
+  if (e.target === this) hideTips();
+});
+document.getElementById('searchModal').addEventListener('click', function(e) {
+  if (e.target === this) hideSearchModal();
+});
+
+// Search handler
+function handleSearch(e) {
+  e.preventDefault();
+  var kw = e.target.querySelector('.searchinput').value.trim();
+  if (!kw) return;
+  
+  // Show loading
+  var modal = document.getElementById('searchModal');
+  var result = document.getElementById('searchResult');
+  result.innerHTML = '<p style="text-align:center;padding:20px;">正在搜索 <strong>"' + kw + '"</strong> ...</p>';
+  modal.classList.add('show');
+  
+  // Simulate search - search through category names
+  setTimeout(function() {
+    var items = document.querySelectorAll('.list .nav a');
+    var found = [];
+    items.forEach(function(a) {
+      if (a.textContent.indexOf(kw) !== -1) {
+        found.push(a.textContent);
+      }
+    });
+    
+    if (found.length > 0) {
+      result.innerHTML = '<p>找到 <strong>' + found.length + '</strong> 个相关分类：</p>' +
+        '<ul style="margin-top:10px;padding-left:20px;">' +
+        found.map(function(n) { return '<li style="padding:4px 0;">' + n + '</li>'; }).join('') +
+        '</ul>';
+    } else {
+      result.innerHTML = '<p style="text-align:center;padding:20px;">未找到与 "<strong>' + kw + '</strong>" 相关的内容</p>';
+    }
+  }, 600);
+}
+
+// Show kefu button after page load
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var kefu = document.querySelector('.kefu');
+    if (kefu) kefu.style.display = 'block';
+  }, 1500);
+});
+</script>
+
+</body>
+</html>
